@@ -1,0 +1,20 @@
+<article class="essay song">
+  <header class="essay-head">
+    <p class="label">{{kind}}</p>
+    {{title}}
+    {{note}}
+    <p class="meta"><time datetime="{{iso}}">{{date}}</time></p>
+  </header>
+
+  <div class="prose verse">
+  {{body}}
+  </div>
+
+  <footer class="essay-foot">
+    <p class="meta"><a href="/songbook/">← All of the Songbook</a></p>
+    <nav class="prevnext" aria-label="Songbook">
+      <span>{{newer}}</span>
+      <span>{{older}}</span>
+    </nav>
+  </footer>
+</article>

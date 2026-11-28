@@ -10,6 +10,7 @@ content/            ← everything you write lives here
   about.md          ← the About page.
   margins.md        ← short notes. One file, newest at the top or bottom, doesn't matter.
   essays/           ← one Markdown file per essay
+  songbook/         ← lyrics and poems, one Markdown file each
   letters/          ← reader replies, one file per essay, named after the essay
 static/
   style.css         ← the whole design. Colours and fonts are at the top.
@@ -65,6 +66,23 @@ The note itself. Can be more than one paragraph.
 
 The heading is the date and must be `YYYY-MM-DD`. The three newest show on the homepage;
 all of them show on `/margins/`.
+
+## Songbook (lyrics and poems)
+
+Copy `content/songbook/_template.md` to a new file named `YYYY-MM-DD-a-few-words.md`
+and fill in the top block:
+
+```
+---
+title: Song title        (optional)
+date: 2026-11-27
+kind: Lyrics             (or Poem)
+note: One italic line under the title.   (optional)
+---
+```
+
+Then type the words underneath. Every new line in the file is a new line on the page;
+a blank line starts a new verse. Each piece gets its own page and is listed on `/songbook/`.
 
 ## Letters (reader replies)
 

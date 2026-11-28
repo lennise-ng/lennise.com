@@ -255,6 +255,10 @@ figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--m
 .prose .footnote { font-size: 16px; color: var(--muted); border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 16px; }
 .prose.small p { margin: 0 0 10px; }
 
+/* ---------- songbook (lyrics and poems) */
+.verse p { margin: 0 0 26px; line-height: 1.7; }
+.item .meta { margin: 0; font-size: 13px; }
+
 .essay .letters { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--rule); }
 
 .essay-foot {
@@ -308,4 +312,5 @@ figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--m
   .essay-head { padding-top: 44px; }
   .prose blockquote { font-size: 21px; }
   .item time, .margin time { flex-basis: 100%; }
+  .masthead nav { gap: 6px 20px; }
 }

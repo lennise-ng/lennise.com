@@ -11,10 +11,11 @@ How it works, top to bottom:
   1. read every essay in content/essays/   (one Markdown file each)
   2. read content/margins.md               (short notes, one file)
   3. read content/letters/<essay-slug>.md  (reader replies, one file per essay)
-  4. read content/about.md
-  5. fill the HTML templates in templates/ and write them into docs/
-  6. copy static/ (CSS and images) into docs/
-  7. write docs/feed.xml (RSS)
+  4. read every piece in content/songbook/ (lyrics and poems, one file each)
+  5. read content/about.md
+  6. fill the HTML templates in templates/ and write them into docs/
+  7. copy static/ (CSS and images) into docs/
+  8. write docs/feed.xml (RSS)
 """
 
 import html
@@ -37,6 +38,8 @@ SITE_TAGLINE = "Reflections on art, business and history · written from 🇲�
 EMAIL = "hello@lennise.com"  # change this to the address you want letters sent to
 
 MD = markdown.Markdown(extensions=["smarty", "footnotes", "tables"])
+# Songbook pieces are verse: every line break in the file is a line break on the page.
+VERSE = markdown.Markdown(extensions=["smarty", "nl2br"])
 
 
 # ---------------------------------------------------------------- helpers
@@ -45,6 +48,13 @@ def md(text):
     """Markdown → HTML. Reset between calls so footnote numbering restarts."""
     MD.reset()
     return MD.convert(text.strip())
+
+
+def verse(text):
+    """Markdown → HTML for lyrics and poems, keeping the line breaks as typed."""
+    VERSE.reset()
+    lines = [line.rstrip() for line in text.strip().splitlines()]
+    return VERSE.convert("\n".join(lines))
 
 
 def read_front_matter(path):
@@ -173,6 +183,35 @@ def load_margins():
     return entries
 
 
+def load_songbook():
+    """
+    One Markdown file per piece in content/songbook/. Top block:
+    title (optional), date, kind (Lyrics or Poem), note (optional), draft.
+    An untitled piece is listed by its first line.
+    """
+    folder = CONTENT / "songbook"
+    pieces = []
+    for path in sorted(folder.glob("*.md")) if folder.exists() else []:
+        meta, body = read_front_matter(path)
+        if meta.get("draft", "").lower() == "true":
+            continue
+        slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.stem)
+        title = meta.get("title", "")
+        first_line = next((l.strip() for l in body.splitlines() if l.strip()), "")
+        pieces.append({
+            "slug": slug,
+            "title": title,
+            "list_title": title or first_line.rstrip(".,;:") + "…",
+            "date": meta["date"],
+            "kind": meta.get("kind", "Lyrics"),
+            "note": meta.get("note", ""),
+            "body": verse(body),
+            "url": f"/songbook/{slug}/",
+        })
+    pieces.sort(key=lambda p: p["date"], reverse=True)
+    return pieces
+
+
 # ------------------------------------------------------------------ pieces
 
 def essay_list_item(e):
@@ -238,6 +277,7 @@ def build():
 
     essays = load_essays()
     margins = load_margins()
+    songbook = load_songbook()
     about_meta, about_md = read_front_matter(CONTENT / "about.md")
 
     # --- individual essay pages
@@ -310,6 +350,35 @@ def build():
     body = render("margins.html", margins=margins_block(margins))
     write("margins/index.html", page("Margins", body))
 
+    # --- songbook (lyrics and poems)
+    for i, p in enumerate(songbook):
+        newer = songbook[i - 1] if i > 0 else None
+        older = songbook[i + 1] if i + 1 < len(songbook) else None
+        body = render(
+            "song.html",
+            kind=html.escape(p["kind"]),
+            title=f'<h1>{html.escape(p["title"])}</h1>' if p["title"] else "",
+            note=f'<p class="subtitle">{html.escape(p["note"])}</p>' if p["note"] else "",
+            date=nice_date(p["date"]),
+            iso=p["date"],
+            body=p["body"],
+            newer=f'<a href="{newer["url"]}">← {html.escape(newer["list_title"])}</a>' if newer else "",
+            older=f'<a href="{older["url"]}">{html.escape(older["list_title"])} →</a>' if older else "",
+        )
+        write(f"songbook/{p['slug']}/index.html", page(p["list_title"], body, p["note"]))
+    items = "".join(
+        render(
+            "_song_item.html",
+            url=p["url"],
+            title=html.escape(p["list_title"]),
+            kind=html.escape(p["kind"]),
+            date=nice_date(p["date"]),
+            iso=p["date"],
+        )
+        for p in songbook
+    )
+    write("songbook/index.html", page("Songbook", render("songbook.html", pieces=items)))
+
     # --- about
     body = render("about.html", body=md(about_md), email=EMAIL)
     write("about/index.html", page("About", body))
@@ -338,7 +407,8 @@ def build():
     write("CNAME", "www.lennise.com\n")
     write(".nojekyll", "")
 
-    print(f"built {len(essays)} essays, {len(margins)} margin notes → docs/")
+    print(f"built {len(essays)} essays, {len(margins)} margin notes, "
+          f"{len(songbook)} songbook pieces → docs/")
 
 
 if __name__ == "__main__":
