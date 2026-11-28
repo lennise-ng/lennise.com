@@ -2,6 +2,7 @@
 title: Thought of Me
 date: 2026-11-28
 kind: Lyrics
+note: I wrote this in response to a song that held me as a memory, a longing, an idea. Some songs keep the light and lose the shape of the room. This one lives somewhere in that quiet distance: between the glow of a memory and the person who once stood inside it.
 ---
 
 *Verse 1*

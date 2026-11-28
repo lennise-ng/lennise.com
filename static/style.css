@@ -258,6 +258,7 @@ figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--m
 /* ---------- songbook (lyrics and poems) */
 .verse p { margin: 0 0 26px; line-height: 1.7; }
 .item .meta { margin: 0; font-size: 13px; }
+.song .subtitle { font-size: 19px; line-height: 1.6; }
 
 .essay .letters { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--rule); }
 
