@@ -1,3 +1,8 @@
+## 2026-12-02
+“When you help someone in any of thousands of ways, you help the world. Kindness is costless, but also priceless.”
+
+– Warren Buffett (1930–2026)
+
 ## 2026-11-28
 Humans spent thousands of years trying to understand consciousness. Now we spend billions trying to recreate it in machines while actively avoiding our own thoughts.
 
