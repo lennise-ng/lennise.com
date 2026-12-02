@@ -1,5 +1,5 @@
 ## 2026-12-02
-“When you help someone in any of thousands of ways, you help the world. Kindness is costless, but also priceless.”
+“When you help someone in any of thousands of ways, you help the world. Kindness is costless but also priceless.”
 
 – Warren Buffett (1930–2026)
 
