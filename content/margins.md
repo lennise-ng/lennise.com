@@ -1,3 +1,6 @@
+## 2026-12-16
+![Lego’s 2003 near-death lesson: Never let your complexity outgrow your scale. From the Acquired podcast’s Lego episode.](/static/images/2026-12-16.jpg)
+
 ## 2026-12-02
 “When you help someone in any of thousands of ways, you help the world. Kindness is costless but also priceless.”
 
