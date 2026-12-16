@@ -1,5 +1,6 @@
 ---
-title: Growing older, staying curious
+title: Entry #004 – Growing older, staying curious
+subtitle: On the knowledge that makes us wiser and less willing to wonder, and how to keep the eight-year-old's questions.
 date: 2026-12-16
 tags: Entrepreneurship · Life · Philosophy
 ---
